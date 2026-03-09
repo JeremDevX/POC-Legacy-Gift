@@ -1,0 +1,121 @@
+# LegacyGift POC - Global Execution Tracker
+
+## Role
+This file is the single source of truth to execute the POC implementation plan end-to-end.
+It tracks order, dependencies, progress, decisions, risks, and completion evidence.
+
+## Responsibilities
+- Keep implementation work ordered and deterministic.
+- Track real-time status for each phase and the full app.
+- Prevent scope drift for this POC.
+- Provide a reliable handoff context between phases.
+
+## Structure
+1. Execution order and progress board.
+2. App-level progress status.
+3. Dependency matrix between phases.
+4. Decision log.
+5. Risks and blockers.
+6. Evidence checklist.
+7. Execution journal.
+
+## Entry points
+- Start here before touching code.
+- Open `01-cadrage-setup.md` first.
+- Move to next file only after phase DoD is fully checked.
+
+## Global Status Board
+
+| Phase | File | Scope | Owner | Status | Progress | Started at | Completed at |
+|---|---|---|---|---|---|---|---|
+| 01 | `01-cadrage-setup.md` | Scope lock, stack setup, base scripts | Codex | Completed | 100% | 2026-03-09 18:58 CET | 2026-03-09 19:14 CET |
+| 02 | `02-arborescence-projet.md` | Project structure and module boundaries | TBD | Not started | 0% | - | - |
+| 03 | `03-domaine-etats.md` | Domain objects and state machine | TBD | Not started | 0% | - | - |
+| 04 | `04-strategie-a-checkin-quorum.md` | Strategy A workflow and worker logic | TBD | Not started | 0% | - | - |
+| 05 | `05-strategie-b-etat-civil.md` | Strategy B mock adapter and fragility paths | TBD | Not started | 0% | - | - |
+| 06 | `06-api-express.md` | HTTP contract and simulation endpoints | TBD | Not started | 0% | - | - |
+| 07 | `07-front-react.md` | Single-page scenario runner and observability UI | TBD | Not started | 0% | - | - |
+| 08 | `08-scenarios-obligatoires.md` | 7 mandatory replayable scenarios | TBD | Not started | 0% | - | - |
+| 09 | `09-tests-qualite.md` | Tests, quality gates, baseline checks | TBD | Not started | 0% | - | - |
+| 10 | `10-readme-soutenance.md` | Final docs, conclusions, demo storyline | TBD | Not started | 0% | - | - |
+
+## App Progress Snapshot
+
+- Overall app progress: `10%`
+- Backend progress: `15%`
+- Frontend progress: `15%`
+- Domain logic progress: `0%`
+- API contract progress: `0%`
+- Scenario coverage progress: `0/7`
+- Test coverage progress for touched behavior: `100%` (phase 01 baseline behavior only)
+- Documentation completeness: `20%`
+
+## Dependency Matrix
+
+| From phase | Depends on | Why |
+|---|---|---|
+| 02 | 01 | Need validated scope and tooling choices.
+| 03 | 02 | Domain module location must be stable.
+| 04 | 03 | Strategy A consumes domain states and transitions.
+| 05 | 03 | Strategy B adapter consumes domain states and outcomes.
+| 06 | 04, 05 | API wraps both strategies.
+| 07 | 06 | Front relies on backend contract.
+| 08 | 04, 05, 06, 07 | Scenarios need end-to-end workflow.
+| 09 | 08 | Quality checks rely on executable scenarios.
+| 10 | 09 | Final README requires validated behavior and evidence.
+
+## Global Definition of Done (DoD)
+
+All items must be true:
+- [ ] POC runs locally with one command path documented.
+- [ ] Strategy A and Strategy B are both executable and observable.
+- [ ] All 7 required scenarios are replayable.
+- [ ] Logs expose statuses, source of decision, and uncertainty reasons.
+- [ ] Domain logic is separated from Express routing.
+- [ ] Civil status behavior is isolated behind a mock adapter/interface.
+- [ ] Tests for changed behavior pass.
+- [ ] README includes launch, scenarios, conclusions, and limitations.
+- [ ] Conclusion is evidence-based and aligned with MVP scope.
+
+## Decision Log
+
+| Date | Decision | Reason | Impacted phases | Owner |
+|---|---|---|---|---|
+| 2026-03-09 | In-memory store by default | Lowest complexity for POC and deterministic reset baseline | 01-09 | Codex |
+| 2026-03-09 | No external integrations | Explicit POC requirement; civil status remains adapter/mock only | 04-10 | Codex |
+
+## Risks and Blockers
+
+| Date | Risk/Blocker | Probability | Impact | Mitigation | Status |
+|---|---|---|---|---|---|
+| - | Scope creep from UX embellishment | Medium | Medium | Keep single page and utility-first UI | Open |
+| - | Over-modeling domain logic | Medium | High | Keep only required entities and states | Open |
+| - | Fragile scenario reset behavior | Medium | High | Enforce deterministic reset per scenario | Open |
+
+## Evidence Checklist
+
+At end of each phase, capture:
+- Exact files created/updated.
+- Commands run.
+- Result summary (pass/fail).
+- Open constraints.
+- Context handoff written for next phase.
+
+## Execution Journal
+
+| Date | Phase | Action summary | Commands run | Outcome |
+|---|---|---|---|---|
+| 2026-03-09 | 01 | Captured pre-change baseline before project bootstrap | `npm run lint` | Failed as expected: no root `package.json` existed yet (`ENOENT`). |
+| 2026-03-09 | 01 | Bootstrapped monorepo baseline, scripts, docs, tests, and TODO anchors | `npm install --no-audit --no-fund`; `npm run format`; `npm run format:check`; `npm run lint`; `npm run typecheck`; `npm run test`; `npm run build`; `npm run dev --workspace @legacygift/backend`; `npm run dev --workspace @legacygift/frontend`; `curl http://127.0.0.1:5173/api/health` | Passed. Backend/frontend started and frontend proxy reached backend health endpoint. |
+
+## Update Protocol
+
+When phase status changes:
+1. Update the phase row status and progress.
+2. Update app progress snapshot metrics.
+3. Append evidence in execution journal.
+4. Add decisions or risks if new ones emerged.
+5. Ensure context handoff from current phase was copied to next phase.
+
+## Next file
+Continue with `02-arborescence-projet.md`.

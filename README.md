@@ -1,0 +1,51 @@
+# LegacyGift POC
+
+## Role
+Provide a local runnable proof of concept that compares two gift triggering strategies for the MVP decision.
+
+## Responsibilities
+- Demonstrate strategy A: check-in + worker + escalation + quorum.
+- Demonstrate strategy B: civil status external signal simulation.
+- Keep architecture minimal, explicit, and reviewable.
+
+## Structure
+- `apps/backend`: Express API and simulation runtime.
+- `apps/frontend`: React single-page scenario runner.
+- `packages/shared`: shared TypeScript contracts.
+- `implementation-plan`: execution phases and progress tracker.
+
+## Entry points
+- Main progress tracker: `implementation-plan/00-global-tracker.md`.
+- Phase in progress: `implementation-plan/01-cadrage-setup.md`.
+
+## Scope
+
+### In scope
+- React frontend + Express backend in TypeScript.
+- Two trigger strategies in one local POC.
+- Deterministic simulation and replayable scenarios.
+- Observable statuses, event logs, decision sources, and blockers.
+
+### Out of scope
+- Authentication and authorization flows.
+- Payments.
+- Real email, SMS, or third-party API integration.
+- Media upload.
+- Websocket realtime channel.
+- Legal proof or regulatory claims.
+
+## Architecture decisions
+- Storage defaults to in-memory for the full POC baseline.
+- SQLite remains an optional fallback only if deterministic replay becomes impossible without persistence.
+- No external integration is implemented in phase 01.
+
+## Run and test
+1. `npm install`
+2. `npm run dev`
+3. `npm run format:check`
+4. `npm run lint`
+5. `npm run typecheck`
+6. `npm run test`
+
+## Notes
+This phase only boots runtime foundations and scope constraints. Business rules start in later phases.
