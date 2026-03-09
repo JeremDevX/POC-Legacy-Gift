@@ -19,7 +19,21 @@ describe("simulation api client", () => {
         new Response(
           JSON.stringify({
             activeScenario: null,
-            availableScenarios: [],
+            availableScenarios: [
+              {
+                description: "Living user checks in before the deadline.",
+                expectedEndStatus: "monitoring",
+                expectedKeyObservations: [
+                  "The gift stays in monitoring with the owner as the latest decision source.",
+                ],
+                expectedReplaySignals: [
+                  "Reset returns the store to zero gifts and zero active scenario.",
+                ],
+                id: "scenario-01",
+                label: "On-time check-in",
+                strategy: "strategy-a",
+              },
+            ],
             defaultProviderMode: "confirmed_signal",
             gifts: [],
             providerModes: {},
@@ -39,7 +53,21 @@ describe("simulation api client", () => {
     await expect(readSimulationSnapshot()).resolves.toEqual({
       state: {
         activeScenario: null,
-        availableScenarios: [],
+        availableScenarios: [
+          {
+            description: "Living user checks in before the deadline.",
+            expectedEndStatus: "monitoring",
+            expectedKeyObservations: [
+              "The gift stays in monitoring with the owner as the latest decision source.",
+            ],
+            expectedReplaySignals: [
+              "Reset returns the store to zero gifts and zero active scenario.",
+            ],
+            id: "scenario-01",
+            label: "On-time check-in",
+            strategy: "strategy-a",
+          },
+        ],
         defaultProviderMode: "confirmed_signal",
         gifts: [],
         providerModes: {},

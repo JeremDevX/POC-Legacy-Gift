@@ -49,10 +49,17 @@ export type ScenarioSummaryDto = {
   id: ScenarioId;
   label: string;
   description: string;
+  expectedEndStatus: GiftStatus;
+  expectedKeyObservations: string[];
+  expectedReplaySignals: string[];
   strategy: "strategy-a" | "strategy-b";
 };
 
 export type SimulationScenarioDto = {
+  description: string;
+  expectedEndStatus: GiftStatus;
+  expectedKeyObservations: string[];
+  expectedReplaySignals: string[];
   id: ScenarioId;
   label: string;
 };

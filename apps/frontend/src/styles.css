@@ -193,7 +193,8 @@ button:focus-visible {
 
 .scenario-card,
 .gift-card,
-.event-card {
+.event-card,
+.verification-card {
   background: rgba(255, 255, 255, 0.74);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -244,7 +245,8 @@ button:focus-visible {
 }
 
 .contact-list,
-.event-list {
+.event-list,
+.verification-list {
   display: grid;
   gap: 12px;
   margin: 14px 0 0;
@@ -253,6 +255,16 @@ button:focus-visible {
 
 .contact-list {
   list-style: none;
+}
+
+.verification-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.verification-list {
+  padding-left: 18px;
 }
 
 .event-list {

@@ -22,7 +22,7 @@ export function ScenarioLauncherPanel({
     <section className="panel" aria-labelledby="scenario-launcher-title">
       <div className="panel__header">
         <div>
-          <p className="eyebrow">Phase 07</p>
+          <p className="eyebrow">Phase 08</p>
           <h2 id="scenario-launcher-title">Scenario launcher</h2>
         </div>
         {activeScenario ? (
@@ -56,6 +56,9 @@ export function ScenarioLauncherPanel({
               </div>
               <p className="scenario-id">{scenario.id}</p>
               <p>{scenario.description}</p>
+              <p className="muted">
+                Expected end state: {scenario.expectedEndStatus}
+              </p>
               <button
                 className="button button--primary"
                 disabled={Boolean(pendingAction)}

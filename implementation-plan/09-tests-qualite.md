@@ -5,10 +5,10 @@ Run and document quality gates with explicit command evidence and clear separati
 
 ## Context imported from Phase 08
 Fill this before execution:
-- Scenario expected outputs: `TBD`
-- Known flaky points: `TBD`
-- Replayability evidence: `TBD`
-- Remaining verification gaps: `TBD`
+- Scenario expected outputs: `scenario-01` ends in `monitoring` after an on-time owner check-in; `scenario-02` ends in `monitoring` after overdue + quorum-started + late recovery; `scenario-03` ends in `triggered` after 2/2 trusted-contact approval; `scenario-04` ends in `provider-unavailable`; `scenario-05` ends in `blocked` with `provider-ambiguous`; `scenario-06` ends in `provider-pending`; `scenario-07` ends in `triggered` with `provider-confirmed`
+- Known flaky points: none observed in automated runs; scenario actions are deterministic because all timestamps are fixed inputs and every seed resets the in-memory store
+- Replayability evidence: backend `simulation-scenarios.test.ts` reseeds each scenario after `reset()` and asserts identical state/event outputs across both runs; shared scenario metadata also exposes replay checks in the UI
+- Remaining verification gaps: manual browser click-through for 7/7 scenario launches was not run in this sandbox; frontend behavior was validated through transport tests, static render coverage for the verification panel, and a production build
 
 ## Inputs required
 - Full implementation from phases 01-08

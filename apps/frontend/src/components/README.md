@@ -11,6 +11,7 @@ Render focused presentational UI units.
 - `ActionControls.tsx`: Reset/tick controls and feedback surface.
 - `EventJournalPanel.tsx`: Scrollable chronological event feed.
 - `ScenarioLauncherPanel.tsx`: Seven-scenario launcher and active scenario state.
+- `ScenarioVerificationPanel.tsx`: Active-scenario expectation and replay checklist.
 - `SimulationStatePanel.tsx`: Per-gift comparator cards and action surfaces.
 - `StatusBadge.tsx`: Small non-color-only status badge primitive.
 
@@ -18,6 +19,7 @@ Render focused presentational UI units.
 - `ActionControls.tsx`
 - `EventJournalPanel.tsx`
 - `ScenarioLauncherPanel.tsx`
+- `ScenarioVerificationPanel.tsx`
 - `SimulationStatePanel.tsx`
 - `StatusBadge.tsx`
 

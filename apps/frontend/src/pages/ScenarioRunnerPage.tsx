@@ -2,6 +2,7 @@ import { ActionControls } from "../components/ActionControls";
 import { EventJournalPanel } from "../components/EventJournalPanel";
 import { ScenarioLauncherPanel } from "../components/ScenarioLauncherPanel";
 import { SimulationStatePanel } from "../components/SimulationStatePanel";
+import { ScenarioVerificationPanel } from "../components/ScenarioVerificationPanel";
 import { StatusBadge } from "../components/StatusBadge";
 import { useSimulationRunner } from "../state/simulation-runner";
 
@@ -57,6 +58,9 @@ export function ScenarioRunnerPage() {
             onLaunch={simulationRunner.launchScenario}
             pendingAction={state.pendingAction}
             scenarios={state.simulation.state.availableScenarios}
+          />
+          <ScenarioVerificationPanel
+            activeScenario={state.simulation.state.activeScenario}
           />
           <ActionControls
             feedback={state.feedback}
