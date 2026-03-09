@@ -4,7 +4,7 @@
 Provide the Express runtime, route wiring, and simulation workflows for the POC.
 
 ## Responsibilities
-- Expose HTTP endpoints for health checks and later simulation flows.
+- Expose HTTP endpoints for health checks and deterministic simulation flows.
 - Keep transport, workflow, domain, and infrastructure concerns separated.
 - Remain the authoritative execution layer for domain decisions.
 
@@ -14,6 +14,7 @@ Provide the Express runtime, route wiring, and simulation workflows for the POC.
 - `src/services`: Workflow orchestration and reusable backend use-cases.
 - `src/domain`: Backend-owned domain modules and state machine implementation.
 - `src/adapters`: Infrastructure adapters such as mock civil-status providers.
+- `src/validators`: HTTP payload validation for simulation endpoints.
 - `src/store`: In-memory persistence modules and resettable repositories.
 - `src/worker`: Background polling and escalation orchestration.
 - `src/app.ts`: Express application composition.
@@ -24,6 +25,7 @@ Provide the Express runtime, route wiring, and simulation workflows for the POC.
 - `src/server.ts`
 - `src/app.ts`
 - `src/routes/health.route.ts`
+- `src/routes/simulation.route.ts`
 - `src/worker/strategy-a-worker.ts`
 - `src/services/strategy-a.service.ts`
 
@@ -31,6 +33,7 @@ Provide the Express runtime, route wiring, and simulation workflows for the POC.
 - HTTP payload types come from `@legacygift/shared`.
 - Domain transitions stay isolated from Express request/response code.
 - Strategy A uses deterministic timestamps passed by the caller; there is no hidden scheduler clock in phase 04.
+- Phase 06 exposes `reset`, `seed`, `tick`, `check-in`, `trusted-contact-response`, `provider-check`, `provider-mode`, `state`, and `events` under `/api/simulation`.
 
 ## Dependencies
 - `express`
@@ -44,4 +47,4 @@ Provide the Express runtime, route wiring, and simulation workflows for the POC.
 
 ## Notes
 - File-size guardrail: re-evaluate around 250 lines and strongly extract before 400 lines.
-- Strategy A phase 04 is implemented behind services and a manual worker tick; HTTP simulation endpoints remain phase 06 work.
+- API contract tests run against controllers in memory because the sandbox does not allow binding a local socket during automated checks.

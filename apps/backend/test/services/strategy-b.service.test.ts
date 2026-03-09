@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
+import type { CivilStatusProviderMode } from "@legacygift/shared";
 
 import { createMockCivilStatusProvider } from "../../src/adapters/mock-civil-status-provider.js";
-import type { CivilStatusProviderMode } from "../../src/adapters/civil-status-provider.js";
 import {
   createStrategyBGiftRecord,
   runStrategyBProviderCheck,

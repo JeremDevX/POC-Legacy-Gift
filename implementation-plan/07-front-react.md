@@ -4,11 +4,10 @@
 Build a utility-first single page that executes scenarios and makes strategy differences immediately visible.
 
 ## Context imported from Phase 06
-Fill this before execution:
-- Endpoint list: `TBD`
-- DTO contracts: `TBD`
-- Error code mapping: `TBD`
-- Log shape and ordering: `TBD`
+- Endpoint list: `GET /api/simulation/state`, `GET /api/simulation/events`, `POST /api/simulation/reset`, `POST /api/simulation/seed`, `POST /api/simulation/tick`, `POST /api/simulation/check-in`, `POST /api/simulation/trusted-contact-response`, `POST /api/simulation/provider-check`, `POST /api/simulation/provider-mode`
+- DTO contracts: state payload exposes `activeScenario`, `availableScenarios`, `defaultProviderMode`, `gifts[]`, and `providerModes`; event payload exposes flattened chronological `events[]`; all mutation endpoints return refreshed `state`
+- Error code mapping: `validation-error` -> malformed payload or unsupported enum value, `gift-not-found`/`contact-not-found` -> stale selection, `invalid-action` -> action not allowed for current strategy/state, `internal-error` -> fallback unexpected failure
+- Log shape and ordering: `events[]` is flattened across gifts and sorted by `at`, then `giftId`, then per-gift `sequence`; each event includes `giftId`, `strategy`, `type`, `source`, `status`, optional `reasonCode`, optional `reason`, and optional `detail`
 
 ## Inputs required
 - `06-api-express.md`

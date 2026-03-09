@@ -1,23 +1,9 @@
-import type { DomainReasonCode } from "@legacygift/shared";
-
-export type CivilStatusProviderMode =
-  | "unavailable"
-  | "timeout"
-  | "no_match"
-  | "ambiguous_match"
-  | "delayed_signal"
-  | "confirmed_signal"
-  | "inconsistent_signal";
-
-export type CivilStatusProviderReliability = "high" | "medium" | "low";
-
-export type CivilStatusProviderOutcome =
-  | "pending"
-  | "confirmed"
-  | "unavailable"
-  | "ambiguous"
-  | "no-match"
-  | "inconsistent";
+import type {
+  CivilStatusProviderMode,
+  CivilStatusProviderOutcome,
+  CivilStatusProviderReliability,
+  DomainReasonCode,
+} from "@legacygift/shared";
 
 export type CivilStatusProviderSubject = {
   giftId: string;

@@ -1,9 +1,9 @@
 import type {
   CivilStatusProvider,
-  CivilStatusProviderMode,
   CivilStatusProviderQuery,
   CivilStatusProviderResult,
 } from "./civil-status-provider.js";
+import type { CivilStatusProviderMode } from "@legacygift/shared";
 
 export type MockCivilStatusProviderOptions = {
   defaultMode: CivilStatusProviderMode;
@@ -142,6 +142,8 @@ function buildResult(input: {
           "Registry timestamps and identity fields disagree across returned records.",
       };
   }
+
+  return assertNever(input.mode);
 }
 
 function getLatencyMs(mode: CivilStatusProviderMode): number {
@@ -161,4 +163,10 @@ function getLatencyMs(mode: CivilStatusProviderMode): number {
     case "delayed_signal":
       return 24 * 60 * 60 * 1000;
   }
+
+  return assertNever(mode);
+}
+
+function assertNever(value: never): never {
+  throw new Error(`Unsupported provider mode: ${value}`);
 }
