@@ -16,7 +16,7 @@ Provide a local runnable proof of concept that compares two gift triggering stra
 
 ## Entry points
 - Main progress tracker: `implementation-plan/00-global-tracker.md`.
-- Phase in progress: `implementation-plan/01-cadrage-setup.md`.
+- Phase in progress: `implementation-plan/02-arborescence-projet.md`.
 
 ## Scope
 
@@ -38,6 +38,10 @@ Provide a local runnable proof of concept that compares two gift triggering stra
 - Storage defaults to in-memory for the full POC baseline.
 - SQLite remains an optional fallback only if deterministic replay becomes impossible without persistence.
 - No external integration is implemented in phase 01.
+
+## Contributor notes
+- Import shared contracts from `@legacygift/shared` to avoid duplicating DTOs or status names across workspaces.
+- Re-evaluate any file when it approaches 250 lines and strongly extract before 400 lines unless the file remains clearly declarative and local.
 
 ## Run and test
 1. `npm install`

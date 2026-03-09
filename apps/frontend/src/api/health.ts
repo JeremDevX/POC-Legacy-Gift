@@ -1,7 +1,6 @@
-export type BackendHealth = {
-  status: string;
-  source: string;
-};
+import type { HealthResponseDto } from "@legacygift/shared";
+
+export type BackendHealth = HealthResponseDto;
 
 export async function checkBackendHealth(): Promise<BackendHealth> {
   const response = await fetch("/api/health");

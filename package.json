@@ -7,9 +7,9 @@
     "dev": "concurrently -n backend,frontend -c cyan,magenta \"npm:dev:backend\" \"npm:dev:frontend\"",
     "dev:backend": "npm run dev --workspace @legacygift/backend",
     "dev:frontend": "npm run dev --workspace @legacygift/frontend",
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build --workspace @legacygift/shared && npm run build --workspace @legacygift/backend && npm run build --workspace @legacygift/frontend",
     "lint": "npm run lint --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "npm run build --workspace @legacygift/shared && npm run typecheck --workspace @legacygift/shared && npm run typecheck --workspace @legacygift/backend && npm run typecheck --workspace @legacygift/frontend",
     "test": "npm run test --workspaces --if-present",
     "format": "biome format . --write",
     "format:check": "biome format ."

@@ -5,10 +5,10 @@ Implement the minimal domain model and explicit lifecycle transitions that both 
 
 ## Context imported from Phase 02
 Fill this before execution:
-- Domain file locations: `TBD`
-- Shared status/event type names: `TBD`
-- Naming constraints: `TBD`
-- Structure caveats: `TBD`
+- Domain file locations: `apps/backend/src/domain` for backend rule implementation, `packages/shared/src/types/domain.ts` for shared status/event contracts.
+- Shared status/event type names: `GiftStatus`, `DomainEventType`, `DomainEventSource`, `EventLogEntryDto`, `ScenarioId`.
+- Naming constraints: shared cross-workspace contracts should be imported from `@legacygift/shared`; backend workflow modules stay under `services`, transport under `routes/controllers`, frontend orchestration under `state`.
+- Structure caveats: current shared status and event values are phase-02 placeholders and should only expand if phase 03 scenarios require it.
 
 ## Inputs required
 - `02-arborescence-projet.md`

@@ -1,4 +1,8 @@
-export type POCStorageStrategy = "in-memory";
-
-// TODO(PHASE-03): Add shared domain states and event log contracts.
-// TODO(PHASE-06): Add shared API DTO contracts.
+export type { HealthResponseDto } from "./types/api.js";
+export type {
+  DomainEventSource,
+  DomainEventType,
+  EventLogEntryDto,
+  GiftStatus,
+} from "./types/domain.js";
+export type { ScenarioId } from "./types/scenarios.js";
