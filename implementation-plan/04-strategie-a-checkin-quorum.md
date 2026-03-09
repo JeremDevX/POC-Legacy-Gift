@@ -5,10 +5,10 @@ Implement the fully controlled internal strategy based on check-in deadlines, wo
 
 ## Context imported from Phase 03
 Fill this before execution:
-- Status enum finalized: `TBD`
-- Transition guard API: `TBD`
-- Event schema: `TBD`
-- Quorum threshold definition: `TBD`
+- Status enum finalized: `monitoring | check-in-overdue | quorum-pending | provider-pending | provider-unavailable | triggered | blocked`
+- Transition guard API: `applyGiftTransition()`, `evaluateTrustedContactQuorum()`, `isCheckInOverdue()`, `isTerminalStatus()`
+- Event schema: `EventLogEntryDto { at, type, source, status, reasonCode?, reason?, detail? }`
+- Quorum threshold definition: `CheckInPolicy.quorumRequired`; quorum is reached when `approvals >= quorumRequired` and unreachable when `approvals + pending < quorumRequired`
 
 ## Inputs required
 - `03-domaine-etats.md`
