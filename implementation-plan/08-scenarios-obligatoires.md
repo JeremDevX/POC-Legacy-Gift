@@ -5,10 +5,10 @@ Implement, validate, and document the 7 mandatory scenarios with deterministic r
 
 ## Context imported from Phase 07
 Fill this before execution:
-- Scenario IDs/labels in UI: `TBD`
-- Known UI constraints: `TBD`
-- API/UI fixes from phase 07: `TBD`
-- Comparator fields displayed: `TBD`
+- Scenario IDs/labels in UI: `scenario-01` On-time check-in; `scenario-02` Late recovery; `scenario-03` Trusted-contact quorum; `scenario-04` Provider unavailable; `scenario-05` Ambiguous provider result; `scenario-06` Delayed provider signal; `scenario-07` Confirmed provider signal
+- Known UI constraints: single-page layout with one-column mobile baseline, two-column desktop comparator, scrollable event journal, and no dedicated provider-mode override controls yet
+- API/UI fixes from phase 07: none required at the contract layer; frontend compensates for mutation endpoints returning refreshed state but not refreshed events by refetching the journal after each mutation
+- Comparator fields displayed: status, latest decision source, latest reason code, step count, blocking count, external dependency count, pending decision count, next check-in due, escalation started, trigger attempt timing, trusted-contact state, and provider signal summary/uncertainty
 
 ## Inputs required
 - `04-strategie-a-checkin-quorum.md`

@@ -8,10 +8,10 @@ Hold page-local orchestration and async state hooks.
 - Normalize loading, ready, and error states for pages.
 
 ## Structure
-- `useHealthCheck.ts`: Backend health loading hook.
+- `simulation-runner.ts`: Page-local orchestration for snapshot loading, actions, feedback, and derived timestamps.
 
 ## Entry points
-- `useHealthCheck.ts`
+- `simulation-runner.ts`
 
 ## Dependencies
 - `../api`

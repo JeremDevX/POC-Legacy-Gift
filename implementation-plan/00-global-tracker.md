@@ -34,21 +34,21 @@ It tracks order, dependencies, progress, decisions, risks, and completion eviden
 | 04 | `04-strategie-a-checkin-quorum.md` | Strategy A workflow and worker logic | Codex | Completed | 100% | 2026-03-09 19:33 CET | 2026-03-09 19:41 CET |
 | 05 | `05-strategie-b-etat-civil.md` | Strategy B mock adapter and fragility paths | Codex | Completed | 100% | 2026-03-09 19:46 CET | 2026-03-09 20:05 CET |
 | 06 | `06-api-express.md` | HTTP contract and simulation endpoints | Codex | Completed | 100% | 2026-03-09 19:55 CET | 2026-03-09 20:06 CET |
-| 07 | `07-front-react.md` | Single-page scenario runner and observability UI | TBD | Not started | 0% | - | - |
+| 07 | `07-front-react.md` | Single-page scenario runner and observability UI | Codex | Completed | 100% | 2026-03-09 20:07 CET | 2026-03-09 21:00 CET |
 | 08 | `08-scenarios-obligatoires.md` | 7 mandatory replayable scenarios | TBD | Not started | 0% | - | - |
 | 09 | `09-tests-qualite.md` | Tests, quality gates, baseline checks | TBD | Not started | 0% | - | - |
 | 10 | `10-readme-soutenance.md` | Final docs, conclusions, demo storyline | TBD | Not started | 0% | - | - |
 
 ## App Progress Snapshot
 
-- Overall app progress: `63%`
+- Overall app progress: `74%`
 - Backend progress: `84%`
-- Frontend progress: `25%`
+- Frontend progress: `71%`
 - Domain logic progress: `72%`
-- API contract progress: `72%`
+- API contract progress: `78%`
 - Scenario coverage progress: `0/7`
-- Test coverage progress for touched behavior: `100%` (phases 01, 02, 03, 04, and 05 touched behavior)
-- Documentation completeness: `78%`
+- Test coverage progress for touched behavior: `100%` (phases 01 through 07 touched behavior)
+- Documentation completeness: `84%`
 
 ## Dependency Matrix
 
@@ -88,6 +88,7 @@ All items must be true:
 | 2026-03-09 | Strategy A stays manually ticked instead of introducing a real scheduler | Keeps replay deterministic and lets the future API/UI drive worker time explicitly | 04-09 | Codex |
 | 2026-03-09 | Strategy B logs provider request, provider result, and workflow interpretation as separate events | Keeps external dependency delay and interpretation evidence visible for API/UI comparison | 05-10 | Codex |
 | 2026-03-09 | Phase 06 contract tests invoke controllers in memory instead of binding a local socket | Sandbox forbids `listen()` during automated checks, but controller-level tests still validate status codes, payloads, and boundary validation | 06-09 | Codex |
+| 2026-03-09 | Phase 07 frontend refetches the event journal after every mutation instead of inferring appended events locally | Mutation endpoints already return refreshed state but not refreshed events; refetching preserves one backend source of truth and keeps UI logic minimal | 07-09 | Codex |
 
 ## Risks and Blockers
 
@@ -117,6 +118,7 @@ At end of each phase, capture:
 | 2026-03-09 | 04 | Implemented the deterministic strategy A scheduling, in-memory gift store, manual worker tick orchestration, trusted-contact quorum workflow, and backend regression tests. Updated backend docs and copied the phase 04 handoff context into phase 05. | `npm run test --workspace @legacygift/backend`; `npm run typecheck --workspace @legacygift/backend`; `npm run format`; `npm run lint --workspace @legacygift/backend`; `npm run typecheck --workspace @legacygift/backend`; `npm run test --workspace @legacygift/backend` | Passed after one local type cleanup and one test expectation correction. Strategy A now covers on-time check-in, overdue recovery, quorum trigger, quorum block, and repeated tick behavior. |
 | 2026-03-09 | 05 | Implemented the isolated civil-status provider contract, deterministic mock modes, strategy B orchestration, comparison metrics, backend regression tests, and phase 06 handoff context. Updated backend docs and tracker state. | `npm run test --workspace @legacygift/backend`; `npm run build --workspace @legacygift/shared`; `npm run format`; `npm run lint`; `npm run typecheck`; `npm run test --workspace @legacygift/backend` | Passed. Strategy B now covers unavailable, timeout, no-match, ambiguous, delayed, confirmed, and inconsistent provider outcomes with explicit logs and reason codes. |
 | 2026-03-09 | 06 | Added shared simulation DTOs and error model, implemented reset/seed/action/read endpoints, created a deterministic scenario registry and runtime, added controller-level API contract tests, and copied the phase 06 handoff into phase 07. Updated backend/shared docs and tracker state. | `npm run test --workspace @legacygift/backend`; `npm run build --workspace @legacygift/shared`; `npm run typecheck --workspace @legacygift/backend`; `npm run lint --workspace @legacygift/backend`; `npm run test --workspace @legacygift/backend`; `npm run format`; `npm run format:check`; `npm run lint`; `npm run typecheck`; `npm run test` | Passed after replacing socket-bound HTTP tests with in-memory controller contract tests because the sandbox rejected `listen()` even on `127.0.0.1`. The simulation API now exposes reset, seed, tick, check-in, trusted-contact response, provider check/mode, state, and events with stable DTOs and error codes. |
+| 2026-03-09 | 07 | Implemented the single-page scenario runner with typed simulation transport adapters, one local orchestration hook, responsive comparator panels, action feedback, and journal/state UI. Added frontend API/orchestration tests, updated frontend docs, and copied the phase 07 handoff into phase 08. | `npm run test --workspace @legacygift/frontend`; `npm run typecheck --workspace @legacygift/frontend`; `npm run format`; `npm run lint --workspace @legacygift/frontend`; `npm run typecheck --workspace @legacygift/frontend`; `npm run test --workspace @legacygift/frontend`; `npm run build --workspace @legacygift/frontend` | Passed. The UI now launches all 7 scenarios, exposes loading/empty/error/success states, shows strategy A and B differences on one page, and refetches the event journal after each mutation to keep transport knowledge centralized. |
 
 ## Update Protocol
 

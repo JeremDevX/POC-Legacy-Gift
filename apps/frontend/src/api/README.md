@@ -9,11 +9,11 @@ Wrap browser-side HTTP calls and DTO parsing.
 - Reuse shared DTO types.
 
 ## Structure
-- `health.ts`: Backend health request.
-- `health.test.ts`: Contract-focused API tests.
+- `simulation.ts`: Simulation snapshot and mutation transport adapter.
+- `simulation.test.ts`: Frontend-facing simulation contract and error normalization tests.
 
 ## Entry points
-- `health.ts`
+- `simulation.ts`
 
 ## Contracts
 - DTO types come from `@legacygift/shared`.
