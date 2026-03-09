@@ -16,7 +16,7 @@ Provide a local runnable proof of concept that compares two gift triggering stra
 
 ## Entry points
 - Main progress tracker: `implementation-plan/00-global-tracker.md`.
-- Phase in progress: `implementation-plan/05-strategie-b-etat-civil.md`.
+- Next phase: `implementation-plan/06-api-express.md`.
 
 ## Scope
 
@@ -52,4 +52,4 @@ Provide a local runnable proof of concept that compares two gift triggering stra
 6. `npm run test`
 
 ## Notes
-Phase 04 establishes the deterministic strategy A worker flow, grace-window escalation, and trusted-contact quorum consumed by later API and UI work.
+Phase 05 adds the deterministic strategy B mock civil-status provider, explicit uncertainty modes, and factual comparison counters shared by later API and UI work.

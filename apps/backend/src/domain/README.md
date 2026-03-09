@@ -45,9 +45,12 @@ Contain backend-owned domain entities, state transitions, and denial semantics.
 
 ## Run and test
 - `npm run test --workspace @legacygift/backend -- gift-state-machine`
+- `npm run test --workspace @legacygift/backend -- strategy-b`
 - `npm run typecheck --workspace @legacygift/backend`
 
 ## Notes
 - Keep one authoritative home per business rule.
 - `CheckInPolicy.quorumRequired` is the authoritative threshold. Quorum is reached when approvals are greater than or equal to the threshold and unreachable when approvals plus pending responses fall below it.
 - `isCheckInOverdue()` treats the exact due timestamp as overdue.
+- Strategy B keeps three explicit evidence points in order: provider request, provider result, and workflow interpretation.
+- `provider-pending` and `provider-timeout` remain explicit reason codes so delay and outage are distinguishable in logs.

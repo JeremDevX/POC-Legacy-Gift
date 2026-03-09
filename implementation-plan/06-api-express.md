@@ -4,11 +4,10 @@
 Expose deterministic simulation endpoints to drive both strategies and make state/log data observable from UI and tests.
 
 ## Context imported from Phase 05
-Fill this before execution:
-- Provider mode DTO: `TBD`
-- Strategy state mapping: `TBD`
-- Comparison metrics shape: `TBD`
-- Decision code list: `TBD`
+- Provider mode DTO: `CivilStatusProviderMode` with `unavailable`, `timeout`, `no_match`, `ambiguous_match`, `delayed_signal`, `confirmed_signal`, and `inconsistent_signal`. Provider results expose `provider`, `mode`, `outcome`, `observedAt`, `reasonCode`, `reliability`, `responseDelayMs`, `latencyMs`, `summary`, and optional `uncertainty`.
+- Strategy state mapping: `monitoring` or `provider-unavailable` -> `provider-pending` on request; `confirmed_signal` -> `triggered`; `no_match`, `ambiguous_match`, and `inconsistent_signal` -> `blocked`; `unavailable` and `timeout` -> `provider-unavailable`; `delayed_signal` keeps `provider-pending`.
+- Comparison metrics shape: `{ strategy, stepCount, blockingCount, externalDependencyCount, pendingDecisionCount, latestDecisionSource, latestReasonCode? }`.
+- Decision code list: `provider-requested`, `provider-pending`, `provider-confirmed`, `provider-timeout`, `provider-unavailable`, `provider-ambiguous`, `provider-no-match`, `provider-inconsistent`.
 
 ## Inputs required
 - `04-strategie-a-checkin-quorum.md`

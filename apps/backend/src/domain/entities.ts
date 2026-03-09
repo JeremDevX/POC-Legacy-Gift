@@ -47,10 +47,15 @@ export type TriggerAttempt = {
 
 export type CivilStatusSignal = {
   provider: string;
+  mode: string;
   outcome: CivilStatusOutcome;
   observedAt: string;
   reasonCode: DomainReasonCode;
+  reliability: "high" | "medium" | "low";
+  responseDelayMs: number;
   latencyMs?: number;
+  uncertainty?: string;
+  summary: string;
 };
 
 export type Gift = {

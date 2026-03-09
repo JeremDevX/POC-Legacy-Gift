@@ -32,7 +32,7 @@ It tracks order, dependencies, progress, decisions, risks, and completion eviden
 | 02 | `02-arborescence-projet.md` | Project structure and module boundaries | Codex | Completed | 100% | 2026-03-09 19:15 CET | 2026-03-09 19:21 CET |
 | 03 | `03-domaine-etats.md` | Domain objects and state machine | Codex | Completed | 100% | 2026-03-09 19:27 CET | 2026-03-09 19:31 CET |
 | 04 | `04-strategie-a-checkin-quorum.md` | Strategy A workflow and worker logic | Codex | Completed | 100% | 2026-03-09 19:33 CET | 2026-03-09 19:41 CET |
-| 05 | `05-strategie-b-etat-civil.md` | Strategy B mock adapter and fragility paths | TBD | Not started | 0% | - | - |
+| 05 | `05-strategie-b-etat-civil.md` | Strategy B mock adapter and fragility paths | Codex | Completed | 100% | 2026-03-09 19:46 CET | 2026-03-09 20:05 CET |
 | 06 | `06-api-express.md` | HTTP contract and simulation endpoints | TBD | Not started | 0% | - | - |
 | 07 | `07-front-react.md` | Single-page scenario runner and observability UI | TBD | Not started | 0% | - | - |
 | 08 | `08-scenarios-obligatoires.md` | 7 mandatory replayable scenarios | TBD | Not started | 0% | - | - |
@@ -41,14 +41,14 @@ It tracks order, dependencies, progress, decisions, risks, and completion eviden
 
 ## App Progress Snapshot
 
-- Overall app progress: `42%`
-- Backend progress: `58%`
+- Overall app progress: `52%`
+- Backend progress: `70%`
 - Frontend progress: `25%`
-- Domain logic progress: `55%`
-- API contract progress: `10%`
+- Domain logic progress: `68%`
+- API contract progress: `15%`
 - Scenario coverage progress: `0/7`
-- Test coverage progress for touched behavior: `100%` (phases 01, 02, 03, and 04 touched behavior)
-- Documentation completeness: `60%`
+- Test coverage progress for touched behavior: `100%` (phases 01, 02, 03, 04, and 05 touched behavior)
+- Documentation completeness: `68%`
 
 ## Dependency Matrix
 
@@ -86,6 +86,7 @@ All items must be true:
 | 2026-03-09 | `@legacygift/shared` is built before backend/frontend checks and builds | Keeps shared contracts explicit without making app compilers absorb the shared source tree | 02-10 | Codex |
 | 2026-03-09 | `provider-unavailable` remains an explicit domain status instead of collapsing into `blocked` | Strategy B must expose external dependency fragility separately from a final business denial | 03-10 | Codex |
 | 2026-03-09 | Strategy A stays manually ticked instead of introducing a real scheduler | Keeps replay deterministic and lets the future API/UI drive worker time explicitly | 04-09 | Codex |
+| 2026-03-09 | Strategy B logs provider request, provider result, and workflow interpretation as separate events | Keeps external dependency delay and interpretation evidence visible for API/UI comparison | 05-10 | Codex |
 
 ## Risks and Blockers
 
@@ -113,6 +114,7 @@ At end of each phase, capture:
 | 2026-03-09 | 02 | Established backend/frontend/shared boundaries, added folder READMEs, moved baseline health flow into route/controller/service and page/component/state/api modules, and prepared shared contracts for phase 03 | `npm run format`; `npm run lint`; `npm run typecheck`; `npm run test`; `npm run build`; `npm run format`; `npm run typecheck`; `npm run build`; `npm run test` | Passed after one structural correction: the first shared-import attempt failed in backend `typecheck`/`build` because TypeScript `paths` pulled `packages/shared/src` outside backend `rootDir`; resolved by treating `@legacygift/shared` as a built workspace package and ordering root scripts accordingly. |
 | 2026-03-09 | 03 | Implemented the domain entity set, explicit lifecycle transitions, quorum and overdue guards, shared event-log schema, and backend domain regression tests. Updated domain docs and copied the handoff context into phase 04. | `npm run typecheck`; `npm run test`; `npm run format`; `npm run lint`; `npm run typecheck`; `npm run test` | Passed. Pre-change baseline was green, then format/lint/typecheck/tests all passed after the phase 03 implementation. |
 | 2026-03-09 | 04 | Implemented the deterministic strategy A scheduling, in-memory gift store, manual worker tick orchestration, trusted-contact quorum workflow, and backend regression tests. Updated backend docs and copied the phase 04 handoff context into phase 05. | `npm run test --workspace @legacygift/backend`; `npm run typecheck --workspace @legacygift/backend`; `npm run format`; `npm run lint --workspace @legacygift/backend`; `npm run typecheck --workspace @legacygift/backend`; `npm run test --workspace @legacygift/backend` | Passed after one local type cleanup and one test expectation correction. Strategy A now covers on-time check-in, overdue recovery, quorum trigger, quorum block, and repeated tick behavior. |
+| 2026-03-09 | 05 | Implemented the isolated civil-status provider contract, deterministic mock modes, strategy B orchestration, comparison metrics, backend regression tests, and phase 06 handoff context. Updated backend docs and tracker state. | `npm run test --workspace @legacygift/backend`; `npm run build --workspace @legacygift/shared`; `npm run format`; `npm run lint`; `npm run typecheck`; `npm run test --workspace @legacygift/backend` | Passed. Strategy B now covers unavailable, timeout, no-match, ambiguous, delayed, confirmed, and inconsistent provider outcomes with explicit logs and reason codes. |
 
 ## Update Protocol
 
@@ -124,4 +126,4 @@ When phase status changes:
 5. Ensure context handoff from current phase was copied to next phase.
 
 ## Next file
-Continue with `05-strategie-b-etat-civil.md`.
+Continue with `06-api-express.md`.

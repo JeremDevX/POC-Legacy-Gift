@@ -40,11 +40,11 @@ export type GiftTransitionCommand =
     })
   | (BaseTransition & {
       type: "mark-provider-pending";
-      reasonCode?: "provider-requested";
+      reasonCode?: "provider-requested" | "provider-pending";
     })
   | (BaseTransition & {
       type: "mark-provider-unavailable";
-      reasonCode?: "provider-unavailable";
+      reasonCode?: "provider-unavailable" | "provider-timeout";
     })
   | (BaseTransition & {
       type: "trigger-gift";
