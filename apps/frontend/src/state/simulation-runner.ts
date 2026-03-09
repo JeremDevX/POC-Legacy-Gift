@@ -149,9 +149,9 @@ export function useSimulationRunner(): SimulationRunnerController {
 }
 
 export function deriveNextWorkerTickAt(state: SimulationStateDto): string {
-  const candidateDates = state.gifts.flatMap((gift) =>
-    [gift.nextCheckInDueAt, gift.escalationStartedAt].filter(isDefined),
-  );
+  const candidateDates = state.gifts
+    .map(getNextWorkerTickCandidate)
+    .filter(isDefined);
 
   if (candidateDates.length === 0) {
     return new Date().toISOString();
@@ -159,6 +159,27 @@ export function deriveNextWorkerTickAt(state: SimulationStateDto): string {
 
   const latest = candidateDates.sort().at(-1);
   return offsetIsoTimestamp(latest ?? new Date().toISOString(), 60_000);
+}
+
+function getNextWorkerTickCandidate(
+  gift: SimulationGiftDto,
+): string | undefined {
+  if (gift.strategy !== "strategy-a") {
+    return undefined;
+  }
+
+  if (
+    gift.status === "check-in-overdue" &&
+    gift.nextCheckInDueAt &&
+    gift.checkInPolicy
+  ) {
+    return offsetIsoTimestamp(
+      gift.nextCheckInDueAt,
+      gift.checkInPolicy.gracePeriodHours * 60 * 60 * 1000,
+    );
+  }
+
+  return [gift.nextCheckInDueAt, gift.escalationStartedAt].find(isDefined);
 }
 
 export function deriveCheckInAt(gift: SimulationGiftDto): string {

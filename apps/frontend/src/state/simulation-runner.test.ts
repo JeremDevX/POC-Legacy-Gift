@@ -38,6 +38,30 @@ describe("simulation runner helpers", () => {
     expect(deriveNextWorkerTickAt(state)).toBe("2026-03-10T12:01:00.000Z");
   });
 
+  it("advances overdue gifts past the quorum grace window on the next tick", () => {
+    const state = {
+      activeScenario: null,
+      availableScenarios: [],
+      defaultProviderMode: "confirmed_signal",
+      gifts: [
+        createGift({
+          checkInPolicy: {
+            gracePeriodHours: 12,
+            intervalDays: 1,
+            quorumRequired: 2,
+          },
+          id: "gift-a-03",
+          nextCheckInDueAt: "2026-03-10T08:00:00.000Z",
+          status: "check-in-overdue",
+          strategy: "strategy-a",
+        }),
+      ],
+      providerModes: {},
+    } satisfies SimulationStateDto;
+
+    expect(deriveNextWorkerTickAt(state)).toBe("2026-03-10T20:01:00.000Z");
+  });
+
   it("keeps monitoring check-ins before the deadline and recovery after it", () => {
     expect(
       deriveCheckInAt(
