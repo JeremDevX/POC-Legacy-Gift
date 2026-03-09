@@ -5,10 +5,10 @@ Produce final documentation that allows anyone to run the POC, execute scenarios
 
 ## Context imported from Phase 09
 Fill this before execution:
-- Verified commands and outcomes: `TBD`
-- Not-run checks and reasons: `TBD`
-- Scenario evidence references: `TBD`
-- Residual risk list: `TBD`
+- Verified commands and outcomes: `npm run format:check` passed; `npm run lint` passed; `npm run typecheck` passed; `npm run test --workspace @legacygift/backend` passed (domain, strategy A/B, API contract, scenario replay); `npm run test --workspace @legacygift/frontend` passed; `npm run build --workspace @legacygift/frontend` passed
+- Not-run checks and reasons: manual browser click-through for 7/7 scenarios was not run because this sandbox does not provide a browser-capable environment
+- Scenario evidence references: backend `apps/backend/test/simulation-scenarios.test.ts` verifies deterministic replay for scenarios 01-07; backend `apps/backend/test/simulation-api.test.ts` verifies simulation endpoint payloads and status codes; frontend `apps/frontend/src/state/simulation-runner.test.ts`, `apps/frontend/src/api/simulation.test.ts`, and `apps/frontend/src/components/ScenarioVerificationPanel.test.tsx` verify user-visible scenario orchestration, transport parsing, and verification rendering
+- Residual risk list: final demo still needs one manual UI smoke pass to confirm browser interaction flow, action affordances, and journal readability across all 7 scenario launches
 
 ## Inputs required
 - `00-global-tracker.md`

@@ -36,19 +36,19 @@ It tracks order, dependencies, progress, decisions, risks, and completion eviden
 | 06 | `06-api-express.md` | HTTP contract and simulation endpoints | Codex | Completed | 100% | 2026-03-09 19:55 CET | 2026-03-09 20:06 CET |
 | 07 | `07-front-react.md` | Single-page scenario runner and observability UI | Codex | Completed | 100% | 2026-03-09 20:07 CET | 2026-03-09 21:00 CET |
 | 08 | `08-scenarios-obligatoires.md` | 7 mandatory replayable scenarios | Codex | Completed | 100% | 2026-03-09 21:02 CET | 2026-03-09 21:20 CET |
-| 09 | `09-tests-qualite.md` | Tests, quality gates, baseline checks | TBD | Not started | 0% | - | - |
+| 09 | `09-tests-qualite.md` | Tests, quality gates, baseline checks | Codex | Completed | 100% | 2026-03-09 21:21 CET | 2026-03-09 21:23 CET |
 | 10 | `10-readme-soutenance.md` | Final docs, conclusions, demo storyline | TBD | Not started | 0% | - | - |
 
 ## App Progress Snapshot
 
-- Overall app progress: `84%`
-- Backend progress: `89%`
-- Frontend progress: `79%`
+- Overall app progress: `92%`
+- Backend progress: `93%`
+- Frontend progress: `84%`
 - Domain logic progress: `81%`
 - API contract progress: `85%`
 - Scenario coverage progress: `7/7`
-- Test coverage progress for touched behavior: `100%` (phases 01 through 08 touched behavior)
-- Documentation completeness: `87%`
+- Test coverage progress for touched behavior: `100%` (phases 01 through 09 touched behavior)
+- Documentation completeness: `89%`
 
 ## Dependency Matrix
 
@@ -90,6 +90,7 @@ All items must be true:
 | 2026-03-09 | Phase 06 contract tests invoke controllers in memory instead of binding a local socket | Sandbox forbids `listen()` during automated checks, but controller-level tests still validate status codes, payloads, and boundary validation | 06-09 | Codex |
 | 2026-03-09 | Phase 07 frontend refetches the event journal after every mutation instead of inferring appended events locally | Mutation endpoints already return refreshed state but not refreshed events; refetching preserves one backend source of truth and keeps UI logic minimal | 07-09 | Codex |
 | 2026-03-09 | Scenario verification criteria live in shared simulation metadata instead of being duplicated in UI/tests | Keeps expected outcomes, replay notes, and scenario terminology aligned across backend state, frontend rendering, and automated checks | 08-10 | Codex |
+| 2026-03-09 | Phase 09 quality evidence relies on repo-native static checks, automated test suites, and a frontend production build, while the browser click-through remains a separate manual proof item | Keeps the quality gate deterministic in sandbox while preserving a clear distinction between automated evidence and manual UX smoke coverage | 09-10 | Codex |
 
 ## Risks and Blockers
 
@@ -122,6 +123,7 @@ At end of each phase, capture:
 | 2026-03-09 | 06 | Added shared simulation DTOs and error model, implemented reset/seed/action/read endpoints, created a deterministic scenario registry and runtime, added controller-level API contract tests, and copied the phase 06 handoff into phase 07. Updated backend/shared docs and tracker state. | `npm run test --workspace @legacygift/backend`; `npm run build --workspace @legacygift/shared`; `npm run typecheck --workspace @legacygift/backend`; `npm run lint --workspace @legacygift/backend`; `npm run test --workspace @legacygift/backend`; `npm run format`; `npm run format:check`; `npm run lint`; `npm run typecheck`; `npm run test` | Passed after replacing socket-bound HTTP tests with in-memory controller contract tests because the sandbox rejected `listen()` even on `127.0.0.1`. The simulation API now exposes reset, seed, tick, check-in, trusted-contact response, provider check/mode, state, and events with stable DTOs and error codes. |
 | 2026-03-09 | 07 | Implemented the single-page scenario runner with typed simulation transport adapters, one local orchestration hook, responsive comparator panels, action feedback, and journal/state UI. Added frontend API/orchestration tests, updated frontend docs, and copied the phase 07 handoff into phase 08. | `npm run test --workspace @legacygift/frontend`; `npm run typecheck --workspace @legacygift/frontend`; `npm run format`; `npm run lint --workspace @legacygift/frontend`; `npm run typecheck --workspace @legacygift/frontend`; `npm run test --workspace @legacygift/frontend`; `npm run build --workspace @legacygift/frontend` | Passed. The UI now launches all 7 scenarios, exposes loading/empty/error/success states, shows strategy A and B differences on one page, and refetches the event journal after each mutation to keep transport knowledge centralized. |
 | 2026-03-09 | 08 | Added canonical scenario verification metadata to the shared simulation contract, surfaced expected outcomes and replay checks in the UI, and added deterministic backend/frontend regression coverage for all 7 mandatory scenarios. Updated local component docs and copied phase 08 handoff into phase 09. | `npm run format`; `npm run lint`; `npm run typecheck`; `npm run test --workspace @legacygift/backend`; `npm run test --workspace @legacygift/frontend`; `npm run build --workspace @legacygift/frontend`; `npm run format`; `npm run lint`; `npm run typecheck`; `npm run test --workspace @legacygift/backend`; `npm run test --workspace @legacygift/frontend`; `npm run build --workspace @legacygift/frontend` | First validation pass surfaced incorrect new test expectations for scenario 02 event flow and Strategy B external-dependency counts, plus a frontend Vitest glob that ignored `.test.tsx`; after correcting the tests/config, the second pass succeeded. Manual browser click-through was not run in this sandbox, so the remaining UI smoke check is carried into phase 09 evidence. |
+| 2026-03-09 | 09 | Re-ran repo-native quality gates, confirmed the current baseline is green relative to the phase 01 bootstrap baseline, and recorded the remaining manual browser smoke constraint for the final documentation phase. Updated tracker state and copied the verification context into phase 10. | `npm run format:check`; `npm run lint`; `npm run typecheck`; `npm run test --workspace @legacygift/backend`; `npm run test --workspace @legacygift/frontend`; `npm run build --workspace @legacygift/frontend` | Passed. `format:check`, workspace lint, shared/backend/frontend typechecks, backend targeted suites (domain, strategy A/B, API contract, scenario replay), frontend tests, and the frontend production build all succeeded. The only not-run item remains the manual browser click-through for 7/7 scenarios because this sandbox does not provide a browser-capable environment. |
 
 ## Update Protocol
 
