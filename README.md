@@ -16,7 +16,7 @@ Provide a local runnable proof of concept that compares two gift triggering stra
 
 ## Entry points
 - Main progress tracker: `implementation-plan/00-global-tracker.md`.
-- Phase in progress: `implementation-plan/04-strategie-a-checkin-quorum.md`.
+- Phase in progress: `implementation-plan/05-strategie-b-etat-civil.md`.
 
 ## Scope
 
@@ -52,4 +52,4 @@ Provide a local runnable proof of concept that compares two gift triggering stra
 6. `npm run test`
 
 ## Notes
-Phase 03 establishes the domain lifecycle, denial reasons, and shared event-log schema consumed by later strategy work.
+Phase 04 establishes the deterministic strategy A worker flow, grace-window escalation, and trusted-contact quorum consumed by later API and UI work.

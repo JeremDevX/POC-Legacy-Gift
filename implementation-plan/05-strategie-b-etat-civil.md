@@ -5,10 +5,10 @@ Implement a realistic mock external civil-status adapter to demonstrate uncertai
 
 ## Context imported from Phase 04
 Fill this before execution:
-- Strategy A event naming for comparison: `TBD`
-- Timing behavior baseline: `TBD`
-- Decision code format: `TBD`
-- Internal certainty benchmark from strategy A: `TBD`
+- Strategy A event naming for comparison: `check-in-overdue`, `quorum-started`, `quorum-response-recorded`, `gift-triggered`, `gift-blocked`, and `check-in-reported` for recovery.
+- Timing behavior baseline: overdue starts exactly at `nextCheckInDueAt`; escalation starts when `now >= nextCheckInDueAt + gracePeriodHours`; a worker tick can apply both overdue and quorum start in the same run when the grace window is already elapsed.
+- Decision code format: domain `reasonCode` values remain explicit and machine-usable (`deadline-reached`, `escalation-required`, `check-in-recovered`, `quorum-pending`, `quorum-reached`, `quorum-unreachable`).
+- Internal certainty benchmark from strategy A: delivery occurs only after trusted-contact quorum reaches `CheckInPolicy.quorumRequired`, with no external dependency.
 
 ## Inputs required
 - `03-domaine-etats.md`

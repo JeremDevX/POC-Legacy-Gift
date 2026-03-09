@@ -24,10 +24,13 @@ Provide the Express runtime, route wiring, and simulation workflows for the POC.
 - `src/server.ts`
 - `src/app.ts`
 - `src/routes/health.route.ts`
+- `src/worker/strategy-a-worker.ts`
+- `src/services/strategy-a.service.ts`
 
 ## Contracts
 - HTTP payload types come from `@legacygift/shared`.
 - Domain transitions stay isolated from Express request/response code.
+- Strategy A uses deterministic timestamps passed by the caller; there is no hidden scheduler clock in phase 04.
 
 ## Dependencies
 - `express`
@@ -41,3 +44,4 @@ Provide the Express runtime, route wiring, and simulation workflows for the POC.
 
 ## Notes
 - File-size guardrail: re-evaluate around 250 lines and strongly extract before 400 lines.
+- Strategy A phase 04 is implemented behind services and a manual worker tick; HTTP simulation endpoints remain phase 06 work.
